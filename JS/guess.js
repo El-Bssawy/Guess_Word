@@ -1,10 +1,9 @@
 // Setting Game Name
-let gameName = "Guess The Word Game";
+let gameName = "Guess The Word";
 document.title = gameName;
 document.querySelector("h1").textContent = gameName;
-document.querySelector(
-  "footer"
-).textContent = `${gameName} Created By El-Bssawy`;
+document.querySelector("footer").textContent =
+  `${gameName} Created By El-Bssawy`;
 
 // Manage Words
 const words = [
@@ -157,6 +156,8 @@ let numbersOfTries = 6;
 let numberOfHints = 2;
 let numberOfLetters = wordArray;
 
+console.log(wordToGuess);
+
 let messageArea = document.querySelector(".message");
 
 window.onload = generateInput;
@@ -188,7 +189,7 @@ function generateInput() {
   inputsContainer.children[0].children[1].children[0].focus();
   // Disabled All Inputs Except First One
   const inputsInDisabeldDiv = document.querySelectorAll(
-    ".disabled-inputs input"
+    ".disabled-inputs input",
   );
   inputsInDisabeldDiv.forEach((input) => (input.disabled = true));
 
@@ -212,10 +213,18 @@ function generateInput() {
         const prevInput = currentIndex - 1;
         if (prevInput >= 0) inputs[prevInput].focus();
       }
+
+      // Manage Enter
+      input.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") {
+          handleGuess();
+        }
+      });
     });
   });
 }
 
+// Manage Guess
 const guessButton = document.querySelector(".check");
 
 guessButton.addEventListener("click", handleGuess);
@@ -223,7 +232,7 @@ function handleGuess() {
   let successGuess = true;
   for (let i = 1; i <= numberOfLetters; i++) {
     const inputField = document.querySelector(
-      `#guess-${currentTry}-letter-${i}`
+      `#guess-${currentTry}-letter-${i}`,
     );
     const letter = inputField.value.toLowerCase();
     const actualLetter = wordToGuess[i - 1];
@@ -260,7 +269,7 @@ function handleGuess() {
       .querySelector(`.try-${currentTry}`)
       .classList.add("disabled-inputs");
     const currentTryInputs = document.querySelectorAll(
-      `.try-${currentTry} input`
+      `.try-${currentTry} input`,
     );
     currentTryInputs.forEach((input) => (input.disabled = true));
 
@@ -299,7 +308,7 @@ function getHint() {
   }
   const enabledInputs = document.querySelectorAll("input:not([disabled])");
   const emptyEnabledInputs = Array.from(enabledInputs).filter(
-    (input) => input.value === ""
+    (input) => input.value === "",
   );
   if (emptyEnabledInputs.length > 0) {
     const randomIndex = Math.floor(Math.random() * emptyEnabledInputs.length);
@@ -311,6 +320,7 @@ function getHint() {
   }
 }
 
+// Manage Backspace
 document.addEventListener("keydown", handleBackspace);
 function handleBackspace(e) {
   if (e.key === "Backspace") {
